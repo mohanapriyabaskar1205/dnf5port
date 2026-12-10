@@ -47,7 +47,7 @@ public:
     }
 
 private:
-    std::chrono::high_resolution_clock::time_point start = std::chrono::high_resolution_clock::from_time_t(0);
+std::chrono::high_resolution_clock::time_point start{};
 };
 
 

@@ -34,6 +34,33 @@
 #include <iostream>
 #include <map>
 
+#ifdef __MVS__
+FILE *fmemopen(void *buf, size_t size, const char *mode) {
+    char temp[] = "/tmp/zmemXXXXXX";  // mkstemp-compatible
+    int fd = mkstemp(temp);
+    if (fd == -1)
+        return NULL;
+
+    unlink(temp);
+
+    FILE *fp = fdopen(fd, "w+b");
+    if (!fp) {
+        close(fd);
+        return NULL;
+    }
+
+    if (buf && size && (strchr(mode, 'r') || strchr(mode, '+'))) {
+        if (fwrite(buf, 1, size, fp) != size) {
+            fclose(fp);
+            return NULL;
+        }
+        rewind(fp);
+    }
+
+    return fp;
+}
+#endif
+
 namespace dnf5 {
 
 constexpr const char * MOTD_FILENAME = "/etc/motd.d/dnf5-automatic";

@@ -23,6 +23,8 @@
 
 #include <cstdlib>
 
+#define HOST_NAME_MAX _POSIX_HOST_NAME_MAX
+
 namespace dnf5 {
 
 void ConfigAutomatic::load_from_parser(

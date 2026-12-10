@@ -34,7 +34,6 @@
 #include <rpm/rpmmacro.h>
 #include <rpm/rpmts.h>
 #include <stdlib.h>
-#include <sys/auxv.h>
 #include <sys/types.h>
 #include <sys/utsname.h>
 

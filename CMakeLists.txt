@@ -98,7 +98,14 @@ add_compile_options(-Werror=unused-result -Wodr)
 # not sure about the conversion warnings being errors; review later
 add_compile_options(-Wconversion)
 
+if(__MVS__)
+ add_compile_options(-Wno-sign-conversion)
+ add_compile_options(-Wno-shorten-64-to-32)
+ add_compile_options(-Wno-unused-parameter)
+endif()
+
 # linker options
+
 if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     # clang doesn't support this option
     add_compile_options(-Wl,--as-needed)

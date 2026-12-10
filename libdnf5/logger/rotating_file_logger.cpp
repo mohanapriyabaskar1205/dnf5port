@@ -189,12 +189,16 @@ void RotatingFileLogger::Impl::write(const char * line) noexcept {
 
                             // Rotate the last file by atomically swapping it with
                             // the prepared file.
-                            if (!renameat2(
-                                    AT_FDCWD,
-                                    base_file_path.string().c_str(),
-                                    AT_FDCWD,
-                                    new_name.c_str(),
-                                    RENAME_EXCHANGE)) {
+#ifdef __MVS__
+ if (::rename(base_file_path.string().c_str(), new_name.c_str()) == 0) {
+#else
+ if (!renameat2(
+ AT_FDCWD,
+ base_file_path.string().c_str(),
+ AT_FDCWD,
+ new_name.c_str(),
+ RENAME_EXCHANGE)) {
+#endif
                                 ::close(log_file_fd);
                                 log_file_fd = new_fd;
                             } else {

@@ -50,6 +50,8 @@
 #include <string>
 #include <thread>
 
+#include <zos-filesystem.h>
+
 using namespace libdnf5::cli;
 
 const std::string & ID_TO_IDENTIFY_BOOTS = libdnf5::offline::OFFLINE_STARTED_ID;
@@ -393,10 +395,10 @@ void clean_datadir_and_destdir(
     ctx.get_base().get_logger()->info("Cleaning up downloaded data...");
 
     for (const auto & entry : std::filesystem::directory_iterator(datadir)) {
-        std::filesystem::remove_all(entry.path());
+        portable_remove_all(entry.path());
     }
     for (const auto & entry : std::filesystem::directory_iterator(destdir)) {
-        std::filesystem::remove_all(entry.path());
+        portable_remove_all(entry.path());
     }
 }
 

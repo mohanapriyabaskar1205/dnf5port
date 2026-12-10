@@ -8,8 +8,10 @@ add_library(config-manager_cmd_plugin MODULE ${CONFIG_MANAGER_SOURCES})
 # disable the 'lib' prefix in order to create changelog_cmd_plugin.so
 set_target_properties(config-manager_cmd_plugin PROPERTIES PREFIX "")
 
-pkg_check_modules(LIBFMT REQUIRED fmt)
-target_link_libraries(libdnf5-cli PUBLIC ${LIBFMT_LIBRARIES})
+#pkg_check_modules(LIBFMT REQUIRED fmt)
+#target_link_libraries(libdnf5-cli PUBLIC ${LIBFMT_LIBRARIES})
+find_package(fmt REQUIRED)
+target_link_libraries(libdnf5-cli PUBLIC fmt::fmt-header-only)
 
 find_package(CURL 7.62.0 REQUIRED)
 include_directories(${CURL_INCLUDE_DIR})

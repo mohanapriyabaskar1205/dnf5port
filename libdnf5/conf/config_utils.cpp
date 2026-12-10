@@ -16,14 +16,12 @@
 //
 // You should have received a copy of the GNU Lesser General Public License
 // along with libdnf.  If not, see <https://www.gnu.org/licenses/>.
-
 #include "config_utils.hpp"
-
 #include "libdnf5/utils/fs/file.hpp"
-
 #include <glob.h>
-
 #include <cstring>
+#include <sstream>
+
 
 
 namespace libdnf5 {

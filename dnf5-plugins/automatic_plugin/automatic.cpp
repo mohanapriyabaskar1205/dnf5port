@@ -47,6 +47,8 @@
 #include <string>
 #include <thread>
 
+#include "libdnf5/base/base.hpp"
+
 namespace {
 
 /// Sleep for random number of seconds in interval <0, max_value>
@@ -403,7 +405,11 @@ void AutomaticCommand::run() {
         if (!transaction.empty()) {
             char * tt_string;
             size_t size;
+#ifdef __MVS__
+            auto * fd = memstream_open(&tt_string, &size);
+#else
             auto * fd = open_memstream(&tt_string, &size);
+#endif
             {
                 libdnf5::cli::output::TransactionTable table(
                     static_cast<libdnf5::cli::output::ITransaction &>(cli_output_transaction));
@@ -413,6 +419,9 @@ void AutomaticCommand::run() {
                 table.print_table();
                 table.print_summary();
             }
+#ifdef __MVS__
+            memstream_finish(fd, &tt_string, &size);
+#endif
             fclose(fd);
             output_stream << tt_string;
             free(tt_string);

@@ -21,8 +21,10 @@
 
 #include <libdnf5/common/exception.hpp>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
-#include <rpm/rpmlib.h>
+#ifndef __MVS__
 #include <sys/auxv.h>
+#endif
+#include <rpm/rpmlib.h>
 #include <sys/utsname.h>
 
 namespace libdnf5::utils {
@@ -52,6 +54,7 @@ std::string detect_arch() {
         throw RuntimeError(M_("Failed to execute uname()"));
     }
 
+#ifndef __MVS__
     if (!strncmp(un.machine, "armv", 4)) {
         /* un.machine is armvXE, where X is version number and E is
          * endianness (b or l); we need to add modifiers such as
@@ -69,6 +72,7 @@ std::string detect_arch() {
         *modifier++ = endian;
         *modifier = 0;
     }
+#endif
 #ifdef __MIPSEL__
     // support for little endian MIPS
     if (!strcmp(un.machine, "mips"))
